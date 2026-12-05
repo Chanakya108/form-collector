@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xavi-community",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-12-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Database for registrations, events, launches and the group link.
+  // Hosting: run `npx wrangler d1 create xavi-db --location apac`, then add the
+  // "database_id" it prints to the entry below (see docs/DEPLOY.md, step 4).
+  // Not needed to run locally.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xavi-db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Storage for uploaded photos, event images, covers and the QR image.
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "xavi-files" }
+  ]
+  // Secrets (not in this file): ADMIN_PASSWORD, SESSION_SECRET.
+  // Locally they come from .dev.vars; in production: `npx wrangler secret put ...`
+}
