@@ -5,6 +5,7 @@ A one-page community website plus a private admin area.
 - **Visitors** register (name, mobile, email, address, optional photo), then get the WhatsApp/Telegram group link and QR straight away. They also see upcoming events and new launches (books, magazines, articles). The site has an English / ಕನ್ನಡ switch.
 - **The admin** (one password) sees and exports registrations, filtered by state / district / taluka, and controls everything on the homepage: events, launches and the group link & QR.
 
+- **Set up on a new computer:** [docs/SETUP.md](docs/SETUP.md), clone and run locally in 5 minutes.
 - **Put it online:** [docs/DEPLOY.md](docs/DEPLOY.md), step by step for whoever hosts it.
 - **How to use it:** [docs/FEATURES.md](docs/FEATURES.md), everything visitors and the admin can do.
 
@@ -12,20 +13,22 @@ A one-page community website plus a private admin area.
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer. Full steps and troubleshooting: **[docs/SETUP.md](docs/SETUP.md)**.
 
 ```bash
+git clone https://github.com/Chanakya108/form-collector.git
+cd form-collector
 npm install
-cp .dev.vars.example .dev.vars     # then open .dev.vars and set ADMIN_PASSWORD
-npm run db:migrate:local           # creates the local database (first time only)
+npm run setup        # creates .dev.vars + the local database
+npm run db:sample    # optional: example events, launches and group link
 npm run dev
 ```
 
 Open:
 - Website: <http://localhost:5173>
-- Admin: <http://localhost:5173/admin> (password from `.dev.vars`)
+- Admin: <http://localhost:5173/admin> (password `admin123`, set in `.dev.vars`)
 
-Everything runs locally: the database and uploaded images are stored in the `.wrangler/` folder. Delete that folder to start fresh (then run `npm run db:migrate:local` again).
+Everything runs locally: the database and uploaded images are stored in the `.wrangler/` folder. `npm run db:reset:local` wipes them and starts fresh.
 
 ## Where to change things
 
@@ -72,7 +75,10 @@ The full list is in [docs/FEATURES.md](docs/FEATURES.md). The main points:
 
 | Command | What it does |
 | --- | --- |
+| `npm run setup` | One-time setup after cloning (.dev.vars + local database) |
 | `npm run dev` | Run locally |
+| `npm run db:sample` | Add example content to the local database |
+| `npm run db:reset:local` | Wipe local data and start fresh |
 | `npm run build` | Typecheck + production build |
 | `npm run deploy` | Build and publish to Cloudflare (see docs/DEPLOY.md) |
 | `npm run db:migrate:local` / `:remote` | Apply database migrations |

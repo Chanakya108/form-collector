@@ -1,3 +1,15 @@
-# Copy this file to .dev.vars for local development. Never commit .dev.vars.
-ADMIN_PASSWORD=change-me
-SESSION_SECRET=any-long-random-text-here
+# Local settings for running the site on your own computer.
+#
+# `npm run setup` copies this file to .dev.vars for you, with a fresh random
+# SESSION_SECRET. To do it by hand, copy it to a file named .dev.vars.
+#
+# .dev.vars is ignored by git. Never commit it.
+# These values are for your computer only. The live site's values are set
+# separately with `npx wrangler secret put ...` (see docs/DEPLOY.md, step 8).
+
+# Password for http://localhost:5173/admin. Change it if you like.
+ADMIN_PASSWORD=admin123
+
+# Signs the admin login cookie. Any long random text works.
+# Changing it logs you out of the admin.
+SESSION_SECRET=replace-with-any-long-random-text
